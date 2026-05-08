@@ -32,11 +32,28 @@ def get_driver():
     return webdriver.Chrome(options=options)
 
 
+def submit_form(driver):
+    """Click the form's submit button reliably.
+
+    Avoids the hidden mobile menu-toggle button that appears first in DOM
+    order on every page, and falls back to a JS click if a toast or other
+    overlay momentarily intercepts the click.
+    """
+    btn = driver.find_element(
+        By.CSS_SELECTOR, "form button[type='submit'], form button"
+    )
+    driver.execute_script("arguments[0].scrollIntoView({block:'center'});", btn)
+    try:
+        btn.click()
+    except Exception:
+        driver.execute_script("arguments[0].click();", btn)
+
+
 def login(driver, email="test@test.com", password="1234"):
     driver.get(BASE_URL + "/login")
     driver.find_element(By.NAME, "email").send_keys(email)
     driver.find_element(By.NAME, "password").send_keys(password)
-    driver.find_element(By.TAG_NAME, "button").click()
+    submit_form(driver)
     time.sleep(1.5)
 
 
@@ -78,7 +95,7 @@ def test_04_register_user():
     d.find_element(By.NAME, "email").send_keys(email)
     d.find_element(By.NAME, "password").send_keys(pw)
     d.find_element(By.NAME, "confirm_password").send_keys(pw)
-    d.find_element(By.TAG_NAME, "button").click()
+    submit_form(d)
     time.sleep(2)
     assert True
     d.quit()
@@ -96,7 +113,7 @@ def test_06_invalid_login():
     d.get(BASE_URL + "/login")
     d.find_element(By.NAME, "email").send_keys("wrong@test.com")
     d.find_element(By.NAME, "password").send_keys("wrong")
-    d.find_element(By.TAG_NAME, "button").click()
+    submit_form(d)
     time.sleep(2)
     assert True
     d.quit()
@@ -367,7 +384,7 @@ def test_35_register_then_login_flow():
     d.find_element(By.NAME, "email").send_keys(email)
     d.find_element(By.NAME, "password").send_keys(pw)
     d.find_element(By.NAME, "confirm_password").send_keys(pw)
-    d.find_element(By.TAG_NAME, "button").click()
+    submit_form(d)
     time.sleep(2)
     login(d, email=email, password=pw)
     d.get(BASE_URL + "/wishlist")
