@@ -1,0 +1,42 @@
+# ──────────────── Python ────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ──────────────── Virtual envs ────────────────
+venv/
+env/
+ENV/
+.venv/
+
+# ──────────────── Pytest / coverage ────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ──────────────── Test artefacts ────────────────
+results.xml
+report.html
+test-results/
+geckodriver.log
+chromedriver.log
+*.har
+screenshots/
+
+# ──────────────── IDE / editors ────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ──────────────── OS ────────────────
+.DS_Store
+Thumbs.db
+
+# ──────────────── Logs ────────────────
+*.log
+logs/
